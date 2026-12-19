@@ -18,10 +18,10 @@ jobs:
     steps:
       - name: Require a persistent signing key
         env:
-          READY: ${{ secrets.P2P_SIGNING_BUNDLE != '' }}
+          P2P_SIGNING_BUNDLE: ${{ secrets.P2P_SIGNING_BUNDLE }}
         run: |
-          if [[ "$READY" != true ]]; then
-            echo "::error::Set the P2P_SIGNING_BUNDLE Actions secret and rerun this job."
+          if [[ -z "$P2P_SIGNING_BUNDLE" ]]; then
+            echo "::error::Missing P2P_SIGNING_BUNDLE in Settings > Secrets and variables > Actions > Repository secrets. Rerun after saving."
             exit 1
           fi
       - uses: actions/checkout@v4
