@@ -18,10 +18,10 @@ jobs:
     steps:
       - name: Require a persistent signing key
         env:
-          P2P_SIGNING_BUNDLE: ${{ secrets.P2P_SIGNING_BUNDLE }}
+          P2P_SIGNING_BUNDLE: ${{ secrets.P2P || secrets.P2P_SIGNING_BUNDLE }}
         run: |
           if [[ -z "$P2P_SIGNING_BUNDLE" ]]; then
-            echo "::error::Missing P2P_SIGNING_BUNDLE in Settings > Secrets and variables > Actions > Repository secrets. Rerun after saving."
+            echo "::error::Missing P2P (or P2P_SIGNING_BUNDLE) in Settings > Secrets and variables > Actions > Repository secrets. Rerun after saving."
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -54,7 +54,7 @@ jobs:
         run: bash tool/p2p-apk.sh
       - name: Sign and verify the pinned Android identity
         env:
-          P2P_SIGNING_BUNDLE: ${{ secrets.P2P_SIGNING_BUNDLE }}
+          P2P_SIGNING_BUNDLE: ${{ secrets.P2P || secrets.P2P_SIGNING_BUNDLE }}
         run: bash tool/p2p-sign.sh
       - uses: actions/upload-artifact@v4
         with:
