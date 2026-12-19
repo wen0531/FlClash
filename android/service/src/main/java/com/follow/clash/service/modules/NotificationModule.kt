@@ -21,6 +21,7 @@ import com.follow.clash.service.ServiceConfig
 import com.follow.clash.service.idleSpeedText
 import com.follow.clash.service.speedTexts
 import com.follow.clash.service.models.NotificationParams
+import com.follow.clash.service.tailnet.Presence
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -114,13 +115,14 @@ internal class NotificationModule(
                 if (params.showStopAction) {
                     addAction(0, params.stopText, stopIntent)
                 }
-                build()
+                Presence.decorate(service, build())
             },
         )
     }
 
     @Suppress("DEPRECATION")
     override fun stop() {
+        Presence.stop(service)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             service.stopForeground(STOP_FOREGROUND_REMOVE)
         } else {

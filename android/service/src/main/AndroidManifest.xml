@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application>
+        <activity android:name="com.follow.clash.service.tailnet.TargetsActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" />
         <service
             android:name=".VpnService"
             android:exported="false"
